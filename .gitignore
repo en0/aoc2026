@@ -1,0 +1,8 @@
+# Personal puzzle inputs. The AoC author asks that inputs not be published.
+puzzle.txt
+
+# Go build and test artifacts
+*.test
+*.out
+*.prof
+/bin/
