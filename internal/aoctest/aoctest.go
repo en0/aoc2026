@@ -1,12 +1,16 @@
 package aoctest
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/en0/aoc2026/internal/aoc"
+)
 
 type TestCase struct {
-	Name string
-	Input string
-	Want int
-	Fn func(string) int
+	Name  string
+	Input aoc.Input
+	Want  int
+	Fn    func(aoc.Input) int
 }
 
 func Run(t *testing.T, tests []TestCase) {

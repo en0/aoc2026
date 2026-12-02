@@ -11,14 +11,12 @@ import (
 )
 
 //go:embed puzzle.txt
-var input string
+var input aoc.Input
 
-func toCatalog(in string) map[int]int {
+func toCatalog(in aoc.Input) map[int]int {
 	cat := make(map[int]int)
-	for _, l := range aoc.InputAsIntArray(in) {
-		v, found := cat[l]
-		if !found { v = 0 }
-		cat[l] = v + 1
+	for _, l := range in.AsIntArray() {
+		cat[l]++
 	}
 	return cat
 }
@@ -27,14 +25,14 @@ func reduceTop3(items []int) int {
 	return aoc.Reduce(items[:3], 1, func(ax, bx int) int { return ax * bx })
 }
 
-func part1(in string) int {
+func part1(in aoc.Input) int {
 	cat := toCatalog(in)
 	return reduceTop3(slices.SortedFunc(maps.Keys(cat), func(a, b int) int {
 		return cmp.Compare(cat[b], cat[a])
 	}))
 }
 
-func part2(in string) int {
+func part2(in aoc.Input) int {
 	cat := toCatalog(in)
 	return reduceTop3(slices.SortedFunc(maps.Keys(cat), func(a, b int) int {
 		return cmp.Compare(cat[a], cat[b])

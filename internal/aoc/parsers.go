@@ -5,9 +5,11 @@ import (
 	"strings"
 )
 
-func InputAsIntArray(in string) []int {
+type Input string
+
+func (c Input) AsIntArray() []int {
 	var result []int
-	for _, l := range strings.Split(strings.TrimSpace(in), "\n") {
+	for _, l := range strings.Split(strings.TrimSpace(string(c)), "\n") {
 		if i, err := strconv.Atoi(l); err == nil {
 			result = append(result, i)
 		} else {
@@ -16,4 +18,3 @@ func InputAsIntArray(in string) []int {
 	}
 	return result
 }
-

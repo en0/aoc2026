@@ -11,6 +11,7 @@ dayNN/
   main_test.go      tests against the puzzle examples
   puzzle.txt        personal puzzle input (not committed)
   puzzle_test.txt   example input from the puzzle text
+internal/aoc/       shared helpers; parsers are methods on aoc.Input
 internal/aoctest/   shared table-test helper
 ```
 
@@ -19,10 +20,10 @@ Each `dayNN/` directory is its own `package main`, so every day builds and runs 
 ## Starting a new day
 
 ```bash
-cp -r .skel day02
+make new-day DAY=day02
 ```
 
-Then:
+This copies `.skel/` to `day02/`. Then:
 
 1. Save your puzzle input to `day02/puzzle.txt`.
 2. Paste the example input from the puzzle text into `puzzle_test.txt`.
@@ -33,19 +34,27 @@ If part 2 uses a different example, add another embedded file and point that tes
 ## Running
 
 ```bash
-go run ./day01          # solve with puzzle.txt
-go test ./day01         # check against the examples
-go test ./day...        # test every day
-```
-
-Rerun tests on save (requires `entr`):
-
-```bash
-while true; do
-  find . -name '*.go' -o -name '*.txt' | entr -cd go test ./day...
-done
+make run DAY=day01           # solve with puzzle.txt
+make test DAY=day01          # check against the examples
+make test                    # test every day
+make watch-tests DAY=day01   # rerun tests on save (requires entr)
+make watch-tests             # same, for every day
 ```
 
 ## Inputs
 
 `puzzle.txt` is gitignored. A fresh clone will not build a day until you add its `puzzle.txt`, because `//go:embed` requires the file to exist at build time.
+
+## AI Usage Disclosure
+
+Advent of Code is a personal programming challenge. The point is to solve each puzzle on my own. I don't search online for answers, and I don't ask AI for them either.
+
+I use AI only for work that doesn't involve solving a puzzle:
+
+- writing this README and the Makefile
+- looking up Go idioms and language details, the way I would otherwise search the web
+
+I don't use AI to:
+
+- write or change any solution code
+- suggest an approach, algorithm, or logic for a puzzle
