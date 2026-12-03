@@ -65,18 +65,17 @@ func part2(in aoc.Input) int {
 	current := 0
 	accum := 0
 	counts := countMoves(in)
-	for !countIsZero(counts) {
-		// if possible, always move to the same possition as +6 is the best move.
-		// If out of that target, decrement and try from there.
-		for offset := range []int{0, 1, 2, 3, 4, 5} {
-			next := ((current + 6) - offset) % 6
-			if counts[next] > 0 {
-				accum += distance(current, next)
-				current = next
-				counts[next]--
-				break
-			}
+	for {
+		accum += counts[current] * 6
+		counts[current] = 0
+		next := current
+		if countIsZero(counts) { break }
+		for counts[next] < 1 {
+			next = (next + 5) % 6
 		}
+		accum += distance(current, next)
+		counts[next]--
+		current = next
 	}
 	return accum
 }
@@ -89,5 +88,5 @@ func main() {
 
 	fmt.Println("\nPart 2 ------")
 	result = part2(input)
-	fmt.Println("  Result:", result)
+	fmt.Println("  Result:", result, 6259)
 }

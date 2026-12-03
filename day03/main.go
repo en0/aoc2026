@@ -3,7 +3,6 @@ package main
 import (
 	_ "embed"
 	"fmt"
-	"slices"
 
 	"github.com/en0/aoc2026/internal/aoc"
 )
@@ -23,12 +22,10 @@ func parseInput(in aoc.Input) aoc.Grid {
 	return grid
 }
 
-func countSquares(anchor aoc.Point, grid aoc.Grid) int {
+func countSquares(anchorIndex int, points []aoc.Point, grid aoc.Grid) int {
 	ret := 0
-	points := grid.SortedPoints()
-	anchor_index := slices.Index(points, anchor)
-	if anchor_index == -1 { return 0 }
-	for _,arm := range points[anchor_index+1:] {
+	anchor := points[anchorIndex]
+	for _,arm := range points[anchorIndex+1:] {
 		if arm.Y == anchor.Y {
 			d := arm.X - anchor.X
 			p1 := aoc.Point{X: anchor.X, Y: anchor.Y + d}
@@ -44,8 +41,9 @@ func countSquares(anchor aoc.Point, grid aoc.Grid) int {
 func part1(in aoc.Input) int {
 	ret := 0
 	grid := parseInput(in)
-	for _, p := range grid.Points() {
-		ret += countSquares(p, grid)
+	ordered := grid.SortedPoints()
+	for i := range ordered {
+		ret += countSquares(i, ordered, grid)
 	}
 	return ret
 }
