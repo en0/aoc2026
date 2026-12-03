@@ -18,3 +18,15 @@ func (c Input) AsIntArray() []int {
 	}
 	return result
 }
+
+func (c Input) Lines() []Input {
+	var ret []Input
+	for _, s := range strings.Split(string(c), "\n") {
+		ret = append(ret, Input(s))
+	}
+	return ret
+}
+
+func (c Input) AsRuneArray() []rune {
+	return []rune(string(c))
+}
