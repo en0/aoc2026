@@ -9,7 +9,7 @@ type Input string
 
 func (c Input) AsIntArray() []int {
 	var result []int
-	for _, l := range strings.Split(strings.TrimSpace(string(c)), "\n") {
+	for l := range strings.SplitSeq(strings.TrimSpace(string(c)), "\n") {
 		if i, err := strconv.Atoi(l); err == nil {
 			result = append(result, i)
 		} else {
@@ -21,7 +21,7 @@ func (c Input) AsIntArray() []int {
 
 func (c Input) Lines() []Input {
 	var ret []Input
-	for _, s := range strings.Split(string(c), "\n") {
+	for s := range strings.SplitSeq(string(c), "\n") {
 		ret = append(ret, Input(s))
 	}
 	return ret
