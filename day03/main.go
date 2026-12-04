@@ -22,7 +22,7 @@ func parseInput(in aoc.Input) aoc.Grid {
 	return grid
 }
 
-func countSquares(anchorIndex int, points []aoc.Point, grid aoc.Grid) int {
+func countSquaresP1(anchorIndex int, points []aoc.Point, grid aoc.Grid) int {
 	ret := 0
 	anchor := points[anchorIndex]
 	for _,arm := range points[anchorIndex+1:] {
@@ -43,13 +43,35 @@ func part1(in aoc.Input) int {
 	grid := parseInput(in)
 	ordered := grid.SortedPoints()
 	for i := range ordered {
-		ret += countSquares(i, ordered, grid)
+		ret += countSquaresP1(i, ordered, grid)
+	}
+	return ret
+}
+
+func countSquaresP2(anchorIndex int, points []aoc.Point, grid aoc.Grid) int {
+	ret := 0
+	anchor := points[anchorIndex]
+	for _, arm := range points[anchorIndex+1:] {
+		if arm.X > anchor.X {
+			dX, dY := arm.X - anchor.X, arm.Y - anchor.Y
+			p1 := aoc.Point{X: anchor.X - dY, Y: anchor.Y + dX}
+			p2 := aoc.Point{X: arm.X - dY, Y: arm.Y + dX}
+			if grid.HasPoint(p1) && grid.HasPoint(p2) {
+				ret++
+			}
+		}
 	}
 	return ret
 }
 
 func part2(in aoc.Input) int {
-	return 0
+	ret := 0
+	grid := parseInput(in)
+	ordered := grid.SortedPoints()
+	for i := range ordered {
+		ret += countSquaresP2(i, ordered, grid)
+	}
+	return ret
 }
 
 func main() {
