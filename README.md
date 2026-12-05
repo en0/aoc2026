@@ -45,6 +45,14 @@ make watch-tests             # same, for every day
 
 `puzzle.txt` is gitignored. A fresh clone will not build a day until you add its `puzzle.txt`, because `//go:embed` requires the file to exist at build time.
 
+To get a fresh clone compiling, run:
+
+```bash
+make stub-inputs
+```
+
+This creates an empty `puzzle.txt` in every `dayNN/` directory that lacks one and leaves existing files alone. Replace the stubs with your real input before running a day.
+
 ## AI Usage Disclosure
 
 Advent of Code is a personal programming challenge. The point is to solve each puzzle on my own. I don't search online for answers, and I don't ask AI for them either.
