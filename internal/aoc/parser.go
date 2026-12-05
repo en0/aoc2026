@@ -84,9 +84,16 @@ func FilterMap(fn func(string) (string, bool)) Stage {
 
 // TrimSpace strips leading and trailing whitespace from each piece.
 func TrimSpace() Stage {
-	return FilterMap(func(s string) (string, bool) {
-		return strings.TrimSpace(s), true
-	})
+	return func(input string, next func(string) error) error {
+		return next(strings.TrimSpace(input))
+	}
+}
+
+// ReplaceAll replaces the given old string with the given new string.
+func ReplaceAll(old, new string) Stage {
+	return func(input string, next func(string) error) error {
+		return next(strings.ReplaceAll(input, old, new))
+	}
 }
 
 // Counts holds the tallies from a Count stage.

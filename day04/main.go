@@ -42,7 +42,6 @@ func (b BarCode) findInstructions() (string, bool) {
 		q[0] = ""
 		q = q[1:]
 		if b.checkInstruction(cur) {
-			fmt.Println(b.pattern, cur, len(cur))
 			return cur, true
 		}
 		if len(cur) < len(b.pattern)+1 {
@@ -81,9 +80,15 @@ func part1(in string) int {
 }
 
 func part2(in string) int {
-	// code := strings.TrimSpace(strings.Join(strings.Split(string(in), "\n"), ""))
-	// icode := string(code)
-	// fmt.Println(len(icode) - len(icode.ReplaceAll("?")))
+	dat, err := aoc.ParseStrings(in, aoc.ReplaceAll("\n", ""))
+	if err != nil {
+		panic(err)
+	}
+	barcode, err := newBarCode(dat[0])
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(barcode)
 	return 0
 }
 
