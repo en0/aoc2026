@@ -3,33 +3,39 @@ package main
 import (
 	_ "embed"
 	"fmt"
+	"strings"
 
 	"github.com/en0/aoc2026/internal/aoc"
+	"github.com/en0/aoc2026/internal/aoc/ds"
 )
 
 //go:embed puzzle.txt
-var input aoc.Input
+var input string
 
-func parseInput(in aoc.Input) aoc.Grid {
-	grid := aoc.Grid{}
-	for y, l := range in.Lines() {
-		for x, c := range l.AsRuneArray() {
-			if c == '#' {
-				grid.AddPoint(aoc.Point{X: x, Y: y})
+func parseInput(in string) ds.Grid {
+	dat, err := aoc.ParseStrings(in, aoc.SplitLines(), aoc.FilterSpace())
+	if err != nil {
+		panic(err)
+	}
+	grid := ds.Grid{}
+	for y, l := range dat {
+		for x, c := range strings.Split(l, "") {
+			if c == "#" {
+				grid.AddPoint(ds.Point{X: x, Y: y})
 			}
 		}
 	}
 	return grid
 }
 
-func countSquaresP1(anchorIndex int, points []aoc.Point, grid aoc.Grid) int {
+func countSquaresP1(anchorIndex int, points []ds.Point, grid ds.Grid) int {
 	ret := 0
 	anchor := points[anchorIndex]
-	for _,arm := range points[anchorIndex+1:] {
+	for _, arm := range points[anchorIndex+1:] {
 		if arm.Y == anchor.Y {
 			d := arm.X - anchor.X
-			p1 := aoc.Point{X: anchor.X, Y: anchor.Y + d}
-			p2 := aoc.Point{X: arm.X, Y: arm.Y + d}
+			p1 := ds.Point{X: anchor.X, Y: anchor.Y + d}
+			p2 := ds.Point{X: arm.X, Y: arm.Y + d}
 			if grid.HasPoint(p1) && grid.HasPoint(p2) {
 				ret++
 			}
@@ -38,7 +44,7 @@ func countSquaresP1(anchorIndex int, points []aoc.Point, grid aoc.Grid) int {
 	return ret
 }
 
-func part1(in aoc.Input) int {
+func part1(in string) int {
 	ret := 0
 	grid := parseInput(in)
 	ordered := grid.SortedPoints()
@@ -48,14 +54,14 @@ func part1(in aoc.Input) int {
 	return ret
 }
 
-func countSquaresP2(anchorIndex int, points []aoc.Point, grid aoc.Grid) int {
+func countSquaresP2(anchorIndex int, points []ds.Point, grid ds.Grid) int {
 	ret := 0
 	anchor := points[anchorIndex]
 	for _, arm := range points[anchorIndex+1:] {
 		if arm.X > anchor.X {
-			dX, dY := arm.X - anchor.X, arm.Y - anchor.Y
-			p1 := aoc.Point{X: anchor.X - dY, Y: anchor.Y + dX}
-			p2 := aoc.Point{X: arm.X - dY, Y: arm.Y + dX}
+			dX, dY := arm.X-anchor.X, arm.Y-anchor.Y
+			p1 := ds.Point{X: anchor.X - dY, Y: anchor.Y + dX}
+			p2 := ds.Point{X: arm.X - dY, Y: arm.Y + dX}
 			if grid.HasPoint(p1) && grid.HasPoint(p2) {
 				ret++
 			}
@@ -64,7 +70,7 @@ func countSquaresP2(anchorIndex int, points []aoc.Point, grid aoc.Grid) int {
 	return ret
 }
 
-func part2(in aoc.Input) int {
+func part2(in string) int {
 	ret := 0
 	grid := parseInput(in)
 	ordered := grid.SortedPoints()

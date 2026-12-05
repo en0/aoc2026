@@ -3,18 +3,16 @@ package main
 import (
 	_ "embed"
 	"fmt"
-
-	"github.com/en0/aoc2026/internal/aoc"
 )
 
 //go:embed puzzle.txt
-var input aoc.Input
+var input string
 
-func part1(in aoc.Input) int {
+func part1(in string) int {
 	return 0
 }
 
-func part2(in aoc.Input) int {
+func part2(in string) int {
 	return 0
 }
 

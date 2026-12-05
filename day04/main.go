@@ -3,32 +3,28 @@ package main
 import (
 	_ "embed"
 	"fmt"
-	"iter"
+	"maps"
+	"slices"
 	"strings"
 
 	"github.com/en0/aoc2026/internal/aoc"
+	"github.com/en0/aoc2026/internal/aoc/seq"
 )
 
 //go:embed puzzle.txt
-var input aoc.Input
+var input string
 
-func parseInput(in aoc.Input) iter.Seq[aoc.Input] {
-	return func(yield func(aoc.Input) bool) {
-		for _, line := range in.LinesFunc(func(s string) (string, bool) {
-			s = strings.TrimSpace(s)
-			return s, len(s) > 0
-		}) {
-			if !yield(line) {
-				return
-			}
-		}
-	}
+type BarCode struct {
+	pattern string
+	charset string
 }
 
-func checkInstr(pattern aoc.Input, instr string) bool {
-	pat := pattern.AsRuneArray()
-	for i, c := range aoc.RepeatForever(instr) {
-		if i >= len(pat) { break }
+func (b BarCode) checkInstruction(instr string) bool {
+	pat := []rune(b.pattern)
+	for i, c := range seq.RepeatForever(instr) {
+		if i >= len(pat) {
+			break
+		}
 		if pat[i] != '?' && pat[i] != c {
 			return false
 		}
@@ -36,26 +32,58 @@ func checkInstr(pattern aoc.Input, instr string) bool {
 	return true
 }
 
-func countInstr(code aoc.Input) int {
-	charset := string(code.ReplaceAll("?"))
-	if charset == "" { return 1 }
-	for p := range aoc.GenSeq(charset, len(code)) {
-		if checkInstr(code, p) {
-			return len(p)
+func (b BarCode) findInstructions() (string, bool) {
+	q := strings.Split(b.charset, "")
+	if len(q) == 0 {
+		q = append(q, "a")
+	}
+	for len(q) > 0 {
+		cur := q[0]
+		q[0] = ""
+		q = q[1:]
+		if b.checkInstruction(cur) {
+			fmt.Println(b.pattern, cur, len(cur))
+			return cur, true
+		}
+		if len(cur) < len(b.pattern)+1 {
+			for _, c := range b.charset {
+				q = append(q, cur+string(c))
+			}
 		}
 	}
-	return -1
+	return "", false
 }
 
-func part1(in aoc.Input) int {
+func newBarCode(raw string) (BarCode, error) {
+	ret := make(map[string]struct{})
+	for _, c := range raw {
+		if c == '?' {
+			continue
+		}
+		ret[string(c)] = struct{}{}
+	}
+	charset := strings.Join(slices.Collect(maps.Keys(ret)), "")
+	return BarCode{raw, charset}, nil
+}
+
+func part1(in string) int {
 	var ret int
-	for code := range parseInput(in) {
-		ret += countInstr(code)
+	dat, err := aoc.ParseWith(in, newBarCode, aoc.SplitLines(), aoc.FilterSpace(), aoc.TrimSpace())
+	if err != nil {
+		panic(err)
+	}
+	for _, barcode := range dat {
+		if instr, found := barcode.findInstructions(); found {
+			ret += len(instr)
+		}
 	}
 	return ret
 }
 
-func part2(in aoc.Input) int {
+func part2(in string) int {
+	// code := strings.TrimSpace(strings.Join(strings.Split(string(in), "\n"), ""))
+	// icode := string(code)
+	// fmt.Println(len(icode) - len(icode.ReplaceAll("?")))
 	return 0
 }
 

@@ -1,4 +1,4 @@
-package aoc
+package ds
 
 import (
 	"cmp"
@@ -12,14 +12,16 @@ type Point struct {
 
 type Grid struct {
 	points map[Point]struct{}
-	min Point
-	max Point
+	min    Point
+	max    Point
 }
 
 // AddPoint adds the given point to the grid and updates the bounds.
 // If a point is already in the grid, the operation does nothing.
 func (g *Grid) AddPoint(p Point) {
-	if g.HasPoint(p) { return }
+	if g.HasPoint(p) {
+		return
+	}
 	if g.points == nil {
 		g.points = make(map[Point]struct{})
 		g.min, g.max = p, p

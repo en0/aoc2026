@@ -8,33 +8,42 @@ import (
 )
 
 //go:embed puzzle.txt
-var input aoc.Input
-
-var moves = map[byte]int{
-	'r': 0, 'o': 1, 'y': 2,
-	'g': 3, 'b': 4, 'v': 5,
-}
+var input string
 
 // parseInput returns a list of integers where each value is the zero-based
 // offset in the set order "roygbv" as defined in `moves`
-func parseInput(in aoc.Input) []int {
-	var ret []int
-	for _, b := range []byte(string(in)) {
-		if v, ok := moves[b]; ok {
-			ret = append(ret, v)
-		}
+func parseInput(in string) []int {
+	colors := map[string]string{
+		"r": "0", "o": "1", "y": "2",
+		"g": "3", "b": "4", "v": "5",
 	}
-	return ret
+	v, err := aoc.ParseInts(
+		in,
+		aoc.SplitLines(),
+		aoc.FilterSpace(),
+		aoc.SplitBy(""),
+		aoc.FilterMap(func(s string) (string, bool) {
+			v, ok := colors[s]
+			return v, ok
+		}),
+	)
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(v)
+	return v
 }
 
 // distance computes the move distance from value `from` to value `to`
 func distance(from, to int) int {
-	if to > from { return to - from }
+	if to > from {
+		return to - from
+	}
 	return (to + 6) - from
 }
 
 // countMoves computes the number of times each rune is given
-func countMoves(in aoc.Input) map[int]int {
+func countMoves(in string) map[int]int {
 	var ret = make(map[int]int)
 	for _, b := range parseInput(in) {
 		ret[b]++
@@ -46,12 +55,14 @@ func countMoves(in aoc.Input) map[int]int {
 // are `0`. Else, true.
 func countIsZero(count map[int]int) bool {
 	for _, v := range count {
-		if v > 0 { return false }
+		if v > 0 {
+			return false
+		}
 	}
 	return true
 }
 
-func part1(in aoc.Input) int {
+func part1(in string) int {
 	current := 0
 	accum := 0
 	for _, next := range parseInput(in) {
@@ -61,7 +72,7 @@ func part1(in aoc.Input) int {
 	return accum
 }
 
-func part2(in aoc.Input) int {
+func part2(in string) int {
 	current := 0
 	accum := 0
 	counts := countMoves(in)
@@ -69,7 +80,9 @@ func part2(in aoc.Input) int {
 		accum += counts[current] * 6
 		counts[current] = 0
 		next := current
-		if countIsZero(counts) { break }
+		if countIsZero(counts) {
+			break
+		}
 		for counts[next] < 1 {
 			next = (next + 5) % 6
 		}

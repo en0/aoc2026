@@ -2,15 +2,13 @@ package aoctest
 
 import (
 	"testing"
-
-	"github.com/en0/aoc2026/internal/aoc"
 )
 
 type TestCase struct {
 	Name  string
-	Input aoc.Input
+	Input string
 	Want  int
-	Fn    func(aoc.Input) int
+	Fn    func(string) int
 }
 
 func Run(t *testing.T, tests []TestCase) {

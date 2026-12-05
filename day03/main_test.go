@@ -4,60 +4,59 @@ import (
 	_ "embed"
 	"testing"
 
-	"github.com/en0/aoc2026/internal/aoc"
 	"github.com/en0/aoc2026/internal/aoctest"
 )
 
 //go:embed puzzle_test00.txt
-var testInput00 aoc.Input
+var testInput00 string
 
 //go:embed puzzle_test01.txt
-var testInput01 aoc.Input
+var testInput01 string
 
 //go:embed puzzle_test02.txt
-var testInput02 aoc.Input
+var testInput02 string
 
 //go:embed puzzle_test03.txt
-var testInput03 aoc.Input
+var testInput03 string
 
 //go:embed puzzle_test04.txt
-var testInput04 aoc.Input
+var testInput04 string
 
 //go:embed puzzle_test05.txt
-var testInput05 aoc.Input
+var testInput05 string
 
 //go:embed puzzle_test06.txt
-var testInput06 aoc.Input
+var testInput06 string
 
 //go:embed puzzle_test07.txt
-var testInput07 aoc.Input
+var testInput07 string
 
 //go:embed puzzle_test08.txt
-var testInput08 aoc.Input
+var testInput08 string
 
 //go:embed puzzle_test09.txt
-var testInput09 aoc.Input
+var testInput09 string
 
 //go:embed puzzle_test10.txt
-var testInput10 aoc.Input
+var testInput10 string
 
 //go:embed puzzle_test11.txt
-var testInput11 aoc.Input
+var testInput11 string
 
 //go:embed puzzle_test12.txt
-var testInput12 aoc.Input
+var testInput12 string
 
 //go:embed puzzle_test13.txt
-var testInput13 aoc.Input
+var testInput13 string
 
 //go:embed puzzle_test14.txt
-var testInput14 aoc.Input
+var testInput14 string
 
 //go:embed puzzle_test15.txt
-var testInput15 aoc.Input
+var testInput15 string
 
 //go:embed puzzle_test16.txt
-var testInput16 aoc.Input
+var testInput16 string
 
 func TestDay(t *testing.T) {
 	aoctest.Run(t, []aoctest.TestCase{
