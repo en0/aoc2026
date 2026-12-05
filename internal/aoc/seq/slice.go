@@ -10,6 +10,12 @@ func FilterMap[T, R any](s []T, fn func(T) (R, bool)) []R {
 	return ret
 }
 
+func Sum(seq []int) int {
+	return Reduce(seq, 0, func(a, b int) int {
+		return a + b
+	})
+}
+
 func Reduce[T, U any](seq []T, init U, fn func(U, T) U) U {
 	acc := init
 	for _, v := range seq {
