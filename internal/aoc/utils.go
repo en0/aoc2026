@@ -2,6 +2,16 @@ package aoc
 
 import "iter"
 
+func FilterMap[T, R any](s []T, fn func(T) (R, bool)) []R {
+	var ret []R
+	for _, i := range s {
+		if v, ok := fn(i); ok {
+			ret = append(ret, v)
+		}
+	}
+	return ret
+}
+
 func Reduce[T, U any](seq []T, init U, fn func(U, T) U) U {
 	acc := init
 	for _, v := range seq {

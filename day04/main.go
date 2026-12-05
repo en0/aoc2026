@@ -4,6 +4,8 @@ import (
 	_ "embed"
 	"fmt"
 	"iter"
+	"maps"
+	"slices"
 	"strings"
 
 	"github.com/en0/aoc2026/internal/aoc"
@@ -25,22 +27,22 @@ func parseInput(in aoc.Input) iter.Seq[aoc.Input] {
 	}
 }
 
-func checkInstr(pattern aoc.Input, instr string) bool {
+func checkInstr(pattern aoc.Input, instr string) int {
 	pat := pattern.AsRuneArray()
 	for i, c := range aoc.RepeatForever(instr) {
 		if i >= len(pat) { break }
 		if pat[i] != '?' && pat[i] != c {
-			return false
+			return i
 		}
 	}
-	return true
+	return -1
 }
 
 func countInstr(code aoc.Input) int {
-	charset := string(code.ReplaceAll("?"))
+	charset := collectCharset(string(code))
 	if charset == "" { return 1 }
 	for p := range aoc.GenSeq(charset, len(code)) {
-		if checkInstr(code, p) {
+		if checkInstr(code, p) == -1 {
 			return len(p)
 		}
 	}
@@ -55,7 +57,19 @@ func part1(in aoc.Input) int {
 	return ret
 }
 
+func collectCharset(in string) string {
+	ret := make(map[string]struct{})
+	for _, c := range in {
+		if c == '?' { continue }
+		ret[string(c)] = struct{}{}
+	}
+	return strings.Join(slices.Collect(maps.Keys(ret)), "")
+}
+
 func part2(in aoc.Input) int {
+	code := strings.TrimSpace(strings.Join(strings.Split(string(in), "\n"), ""))
+	icode := aoc.Input(code)
+	fmt.Println(len(icode) - len(icode.ReplaceAll("?")))
 	return 0
 }
 
