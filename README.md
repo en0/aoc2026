@@ -61,8 +61,9 @@ I use AI only for work that doesn't involve solving a puzzle:
 
 - writing this README and the Makefile
 - looking up Go idioms and language details, the way I would otherwise search the web
+- write documentation comments
 
 I don't use AI to:
 
-- write or change any solution code
+- write or change any solution code, including library code
 - suggest an approach, algorithm, or logic for a puzzle
