@@ -10,12 +10,16 @@ type Set[T comparable] struct{
 	c map[T]struct{}
 }
 
-// Add inserts v.
-func (s *Set[T]) Add(v T) {
+// Add inserts v and reports whether it was added.
+func (s *Set[T]) Add(v T) bool {
 	if s.c == nil {
 		s.c = make(map[T]struct{})
 	}
-	s.c[v] = struct{}{}
+	if exists := s.Contains(v); !exists {
+		s.c[v] = struct{}{}
+		return true
+	}
+	return false
 }
 
 // Remove deletes v.

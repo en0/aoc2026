@@ -99,10 +99,9 @@ func part1(in string) int {
 		return Item{count: 1, val: b(0)}, true
 	})...)
 
-	nums := ds.NewSet[int]()
+	nums := ds.NewSet(0)
 	q.DrainQueue(func(cur Item, push func(Item)) bool {
-		if cur.val > 0 {
-			nums.Add(cur.val)
+		if nums.Add(cur.val) {
 			if cur.count < 3 {
 				for _, b := range buttons {
 					push(Item{
@@ -126,10 +125,9 @@ func part2(in string) int {
 		return b(0), true
 	})...)
 
-	nums := ds.NewSet[int]()
+	nums := ds.NewSet(0)
 	q.DrainQueue(func(cur int, push func(int)) bool {
-		if 0 < cur && cur < 10000 && !nums.Contains(cur) {
-			nums.Add(cur)
+		if cur < 10000 && nums.Add(cur) {
 			for _, b := range buttons {
 				push(b(cur))
 			}
