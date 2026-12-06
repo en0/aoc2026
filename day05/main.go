@@ -100,21 +100,20 @@ func part1(in string) int {
 	})...)
 
 	nums := ds.NewSet[int]()
-	for !q.IsEmpty() {
-		cur, _ := q.PopRight()
+	q.DrainQueue(func(cur Item, push func(Item)) bool {
 		if cur.val > 0 {
 			nums.Add(cur.val)
-			if cur.count == 3 {
-				continue
-			}
-			for _, b := range buttons {
-				q.PushLeft(Item{
-					count: cur.count + 1,
-					val: b(cur.val),
-				})
+			if cur.count < 3 {
+				for _, b := range buttons {
+					push(Item{
+						count: cur.count + 1,
+						val: b(cur.val),
+					})
+				}
 			}
 		}
-	}
+		return true
+	})
 
 	return seq.Sum(nums.Slice())
 }
@@ -128,15 +127,15 @@ func part2(in string) int {
 	})...)
 
 	nums := ds.NewSet[int]()
-	for !q.IsEmpty() {
-		cur, _ := q.PopRight()
+	q.DrainQueue(func(cur int, push func(int)) bool {
 		if 0 < cur && cur < 10000 && !nums.Contains(cur) {
 			nums.Add(cur)
 			for _, b := range buttons {
-				q.PushLeft(b(cur))
+				push(b(cur))
 			}
 		}
-	}
+		return true
+	})
 
 	return seq.Sum(nums.Slice())
 }

@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/en0/aoc2026/internal/aoc"
+	"github.com/en0/aoc2026/internal/aoc/ds"
 	"github.com/en0/aoc2026/internal/aoc/seq"
 )
 
@@ -33,20 +34,18 @@ func (b BarCode) checkInstruction(instr string) bool {
 }
 
 func (b BarCode) findInstructions() (string, bool) {
-	q := strings.Split(b.charset, "")
-	if len(q) == 0 {
-		q = append(q, "a")
+	q := ds.NewLinkedList(strings.Split(b.charset, "")...)
+	if q.IsEmpty() {
+		q.PushLeft("a")
 	}
-	for len(q) > 0 {
-		cur := q[0]
-		q[0] = ""
-		q = q[1:]
+	for !q.IsEmpty() {
+		cur, _ := q.PopRight()
 		if b.checkInstruction(cur) {
 			return cur, true
 		}
 		if len(cur) < len(b.pattern)+1 {
 			for _, c := range b.charset {
-				q = append(q, cur+string(c))
+				q.PushLeft(cur+string(c))
 			}
 		}
 	}

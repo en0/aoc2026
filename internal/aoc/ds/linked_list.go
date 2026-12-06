@@ -110,6 +110,32 @@ func (l *LinkedList[T]) Len() int {
 	return l.size
 }
 
+// DrainQueue processes values from right to left. fn can enqueue values;
+// returning false stops processing.
+func (l *LinkedList[T]) DrainQueue(fn func(cur T, push func(T)) bool) {
+	for !l.IsEmpty() {
+		v, _ := l.PopRight()
+		if !fn(v, func(n T) {
+			l.PushLeft(n)
+		}) {
+			break
+		}
+	}
+}
+
+// DrainStack processes values from left to right. fn can push values;
+// returning false stops processing.
+func (l *LinkedList[T]) DrainStack(fn func(cur T, push func(T)) bool) {
+	for !l.IsEmpty() {
+		v, _ := l.PopLeft()
+		if !fn(v, func(n T) {
+			l.PushLeft(n)
+		}) {
+			break
+		}
+	}
+}
+
 // NewLinkedList returns a list of the given items, first item on the left.
 func NewLinkedList[T any](items ...T) LinkedList[T] {
 	ret := LinkedList[T]{size: 0}
