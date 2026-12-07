@@ -1,5 +1,7 @@
 package seq
 
+import "iter"
+
 func FilterMap[T, R any](s []T, fn func(T) (R, bool)) []R {
 	var ret []R
 	for _, i := range s {
@@ -8,6 +10,15 @@ func FilterMap[T, R any](s []T, fn func(T) (R, bool)) []R {
 		}
 	}
 	return ret
+}
+
+func FirstOrDefault[T any](seq iter.Seq[T], d T, fn func(T) bool) T {
+	for v := range seq {
+		if fn(v) {
+			return v
+		}
+	}
+	return d
 }
 
 func Sum(seq []int) int {

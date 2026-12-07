@@ -12,31 +12,31 @@ import (
 //go:embed puzzle.txt
 var input string
 
-func parseInput(in string) ds.Grid {
+func parseInput(in string) ds.Matrix[struct{}] {
 	dat, err := aoc.ParseStrings(in, aoc.SplitLines(), aoc.FilterSpace())
 	if err != nil {
 		panic(err)
 	}
-	grid := ds.Grid{}
+	grid := ds.Matrix[struct{}]{}
 	for y, l := range dat {
 		for x, c := range strings.Split(l, "") {
 			if c == "#" {
-				grid.AddPoint(ds.Point{X: x, Y: y})
+				grid.Set(ds.Vec2{X: x, Y: y}, struct{}{})
 			}
 		}
 	}
 	return grid
 }
 
-func countSquaresP1(anchorIndex int, points []ds.Point, grid ds.Grid) int {
+func countSquaresP1(anchorIndex int, vec []ds.Vec2, grid ds.Matrix[struct{}]) int {
 	ret := 0
-	anchor := points[anchorIndex]
-	for _, arm := range points[anchorIndex+1:] {
+	anchor := vec[anchorIndex]
+	for _, arm := range vec[anchorIndex+1:] {
 		if arm.Y == anchor.Y {
 			d := arm.X - anchor.X
-			p1 := ds.Point{X: anchor.X, Y: anchor.Y + d}
-			p2 := ds.Point{X: arm.X, Y: arm.Y + d}
-			if grid.HasPoint(p1) && grid.HasPoint(p2) {
+			p1 := ds.Vec2{X: anchor.X, Y: anchor.Y + d}
+			p2 := ds.Vec2{X: arm.X, Y: arm.Y + d}
+			if grid.HasKey(p1) && grid.HasKey(p2) {
 				ret++
 			}
 		}
@@ -47,22 +47,22 @@ func countSquaresP1(anchorIndex int, points []ds.Point, grid ds.Grid) int {
 func part1(in string) int {
 	ret := 0
 	grid := parseInput(in)
-	ordered := grid.SortedPoints()
+	ordered := grid.Keys()
 	for i := range ordered {
 		ret += countSquaresP1(i, ordered, grid)
 	}
 	return ret
 }
 
-func countSquaresP2(anchorIndex int, points []ds.Point, grid ds.Grid) int {
+func countSquaresP2(anchorIndex int, vec []ds.Vec2, grid ds.Matrix[struct{}]) int {
 	ret := 0
-	anchor := points[anchorIndex]
-	for _, arm := range points[anchorIndex+1:] {
+	anchor := vec[anchorIndex]
+	for _, arm := range vec[anchorIndex+1:] {
 		if arm.X > anchor.X {
 			dX, dY := arm.X-anchor.X, arm.Y-anchor.Y
-			p1 := ds.Point{X: anchor.X - dY, Y: anchor.Y + dX}
-			p2 := ds.Point{X: arm.X - dY, Y: arm.Y + dX}
-			if grid.HasPoint(p1) && grid.HasPoint(p2) {
+			p1 := ds.Vec2{X: anchor.X - dY, Y: anchor.Y + dX}
+			p2 := ds.Vec2{X: arm.X - dY, Y: arm.Y + dX}
+			if grid.HasKey(p1) && grid.HasKey(p2) {
 				ret++
 			}
 		}
@@ -73,7 +73,7 @@ func countSquaresP2(anchorIndex int, points []ds.Point, grid ds.Grid) int {
 func part2(in string) int {
 	ret := 0
 	grid := parseInput(in)
-	ordered := grid.SortedPoints()
+	ordered := grid.Keys()
 	for i := range ordered {
 		ret += countSquaresP2(i, ordered, grid)
 	}
