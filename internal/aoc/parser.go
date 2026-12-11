@@ -71,6 +71,14 @@ func SplitLines() Stage {
 	return SplitBy("\n")
 }
 
+func SplitTrimAndFilter(sep string) []Stage {
+	return []Stage{SplitBy(sep), FilterSpace(), TrimSpace()}
+}
+
+func SplitLnTrimAndFilter() []Stage {
+	return SplitTrimAndFilter("\n")
+}
+
 // FilterMap replaces each piece with fn's result, and drops the piece if fn
 // returns false. Dropped pieces are not an error.
 func FilterMap(fn func(string) (string, bool)) Stage {
