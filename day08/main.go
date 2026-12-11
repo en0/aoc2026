@@ -20,11 +20,11 @@ type Puzzle struct {
 //go:embed puzzle.txt
 var input string
 
-func loadPuzzle(in string) Puzzle {
+func loadPuzzle(in string, startOffset int) Puzzle {
 	parts := utils.Yolo(aoc.ParseStrings(in, aoc.SplitLnTrimAndFilter()...))
 	return Puzzle{
 		Seed: parts[0][6:],
-		Start: utils.Yolo(strconv.Atoi(parts[1][16:])),
+		Start: utils.Yolo(strconv.Atoi(parts[1][16:])) + startOffset,
 		Length: utils.Yolo(strconv.Atoi(parts[2][17:])),
 	}
 }
@@ -42,52 +42,40 @@ func charAt(seed string, c int) rune {
 		return rune(seed[c])
 	}
 	a := chunkIndex(c, len(seed))
-	b := triangular(a) - (a - len(seed))
+	b := len(seed) + triangular(a-1)
 	return charAt(seed, (2*a-2)-(c-b))
 }
 
-func part1ASCII(in string) string {
+func getPassword(in string, startOffset int) string {
 	var ans []rune
-	p := loadPuzzle(in)
+	p := loadPuzzle(in, startOffset)
 	for i := range p.Length {
 		ans = append(ans, charAt(p.Seed, p.Start+i-1))
 	}
 	return string(ans)
 }
 
-func part1(in string) int {
-	s := part1ASCII(in)
-	// Just a dodgy checksum since unit-tests are int based.
+// Just a dodgy checksum since unit-tests are int based.
+func dodyChecksum(s string) int {
 	return seq.Reduce([]rune(s), 0, func(i int, r rune) int {
 		return int(r) + i
 	})
 }
 
-func part2ASCII(in string) string {
-	p := loadPuzzle(in)
-	p.Start += 100000000000000
-	seed := string(p.Seed)
-	var ans []rune
-	for i := range p.Length {
-		ans = append(ans, charAt(seed, p.Start+i-1))
-	}
-	return string(ans)
+func part1(in string) int {
+	return dodyChecksum(getPassword(in, 0))
 }
 
 func part2(in string) int {
-	s := part2ASCII(in)
-	// Just a dodgy checksum since unit-tests are int based.
-	return seq.Reduce([]rune(s), 0, func(i int, r rune) int {
-		return int(r) + i
-	})
+	return dodyChecksum(getPassword(in, 100000000000000))
 }
 
 func main() {
 	fmt.Println("\nPart 1 ------")
-	result1 := part1ASCII(input)
+	result1 := getPassword(input, 0)
 	fmt.Println("  Result:", result1)
 
 	fmt.Println("\nPart 2 ------")
-	result2 := part2ASCII(input)
+	result2 := getPassword(input, 100000000000000)
 	fmt.Println("  Result:", result2)
 }
