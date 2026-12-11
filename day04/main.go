@@ -3,92 +3,71 @@ package main
 import (
 	_ "embed"
 	"fmt"
-	"maps"
-	"slices"
-	"strings"
 
 	"github.com/en0/aoc2026/internal/aoc"
-	"github.com/en0/aoc2026/internal/aoc/ds"
-	"github.com/en0/aoc2026/internal/aoc/seq"
+	"github.com/en0/aoc2026/internal/aoc/utils"
 )
 
 //go:embed puzzle.txt
 var input string
 
-type BarCode struct {
-	pattern string
-	charset string
-}
-
-func (b BarCode) checkInstruction(instr string) bool {
-	pat := []rune(b.pattern)
-	for i, c := range seq.RepeatForever(instr) {
-		if i >= len(pat) {
-			break
-		}
-		if pat[i] != '?' && pat[i] != c {
-			return false
+func checkRows(rows []string) bool {
+	if len(rows) == 0 {
+		return false
+	}
+	for i := range len(rows[0]) {
+		c := byte('?')
+		for _, r := range rows {
+			if c == '?' {
+				if r[i] != '?' {
+					c = r[i]
+				}
+			} else {
+				if r[i] != '?' && r[i] != c {
+					return false
+				}
+			}
 		}
 	}
 	return true
 }
 
-func (b BarCode) findInstructions() (string, bool) {
-	q := ds.NewLinkedList(strings.Split(b.charset, "")...)
-	if q.IsEmpty() {
-		q.PushLeft("a")
+func stackAttack(bc string, c int) bool {
+	var rows []string
+	for len(bc) > c {
+		rows = append(rows, bc[:c])
+		bc = bc[c:]
 	}
-	for !q.IsEmpty() {
-		cur, _ := q.PopRight()
-		if b.checkInstruction(cur) {
-			return cur, true
+	if len(bc) > 0 {
+		for len(bc) < c {
+			bc = bc + "?"
 		}
-		if len(cur) < len(b.pattern)+1 {
-			for _, c := range b.charset {
-				q.PushLeft(cur+string(c))
-			}
-		}
+		rows = append(rows, bc)
 	}
-	return "", false
+	return checkRows(rows)
 }
 
-func newBarCode(raw string) (BarCode, error) {
-	ret := make(map[string]struct{})
-	for _, c := range raw {
-		if c == '?' {
-			continue
+func findMinimalInstructions(code string) int {
+	for i := range len(code) {
+		if stackAttack(code, i+1) {
+			return i+1
 		}
-		ret[string(c)] = struct{}{}
 	}
-	charset := strings.Join(slices.Collect(maps.Keys(ret)), "")
-	return BarCode{raw, charset}, nil
+	return 0
 }
 
 func part1(in string) int {
 	var ret int
-	dat, err := aoc.ParseWith(in, newBarCode, aoc.SplitLines(), aoc.FilterSpace(), aoc.TrimSpace())
-	if err != nil {
-		panic(err)
-	}
-	for _, barcode := range dat {
-		if instr, found := barcode.findInstructions(); found {
-			ret += len(instr)
-		}
+	dat := utils.Yolo(aoc.ParseStrings(in, aoc.SplitLnTrimAndFilter()...))
+	for _, d := range dat {
+		ret += findMinimalInstructions(d)
 	}
 	return ret
 }
 
 func part2(in string) int {
-	dat, err := aoc.ParseStrings(in, aoc.ReplaceAll("\n", ""))
-	if err != nil {
-		panic(err)
-	}
-	barcode, err := newBarCode(dat[0])
-	if err != nil {
-		panic(err)
-	}
-	fmt.Println(barcode)
-	return 0
+	dat := utils.Yolo(aoc.ParseStrings(in, aoc.ReplaceAll("\n", "")))[0]
+	return findMinimalInstructions(dat)
 }
 
 func main() {
