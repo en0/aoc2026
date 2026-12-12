@@ -118,7 +118,7 @@ func orientGrid(g ds.Grid[int], alig map[ds.Vec2]int) ds.Grid[int] {
 	var flip action
 	keys := slices.Collect(maps.Keys(alig))
 	translate = func () bool {
-		anchor, _ := g.FirstFunc(func(loc ds.Vec2, val int) bool {
+		anchor, _ := g.FirstKeyFunc(func(loc ds.Vec2, val int) bool {
 			return val == alig[keys[0]]
 		})
 		offset := ds.Vec2{X: keys[0].X - anchor.X, Y: keys[0].Y - anchor.Y}
@@ -167,7 +167,7 @@ func part2(in string) int {
 func part2Real(in string, id int, alignment map[ds.Vec2]int) ds.Vec2 {
 	grid := buildGrid(in)
 	newGrid := orientGrid(grid, alignment)
-	ans, _ := newGrid.FirstFunc(func(loc ds.Vec2, val int) bool {
+	ans, _ := newGrid.FirstKeyFunc(func(loc ds.Vec2, val int) bool {
 		return val == id
 	})
 	return ans

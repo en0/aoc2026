@@ -28,6 +28,37 @@ func (v Vec2) ManhattanDistance(other Vec2) Vec2 {
 	}
 }
 
+func (v Vec2) Neighbors() []Vec2 {
+	return []Vec2 {
+		{v.X-1, v.Y-1},
+		{v.X, v.Y-1},
+		{v.X+1, v.Y-1},
+		{v.X-1, v.Y},
+		{v.X+1, v.Y},
+		{v.X-1, v.Y+1},
+		{v.X, v.Y+1},
+		{v.X+1, v.Y+1},
+	}
+}
+
+func (v Vec2) OrthogonalNeighbors() []Vec2 {
+	return []Vec2 {
+		{v.X, v.Y-1},
+		{v.X-1, v.Y},
+		{v.X+1, v.Y},
+		{v.X, v.Y+1},
+	}
+}
+
+func (v Vec2) DiagonalNeighbors() []Vec2 {
+	return []Vec2 {
+		{v.X-1, v.Y-1},
+		{v.X+1, v.Y-1},
+		{v.X-1, v.Y+1},
+		{v.X+1, v.Y+1},
+	}
+}
+
 func (v Vec2) String() string {
 	return fmt.Sprintf("(%d,%d)", v.X, v.Y)
 }
@@ -44,7 +75,7 @@ type Grid[T any] struct {
 	xMin, yMin, xMax, yMax int
 }
 
-func (m *Grid[T]) FirstFunc(fn func(loc Vec2, val T) bool) (Vec2, bool) {
+func (m *Grid[T]) FirstKeyFunc(fn func(loc Vec2, val T) bool) (Vec2, bool) {
 	for _, k := range m.Keys() {
 		v, _ := m.Get(k)
 		if fn(k, v) {
