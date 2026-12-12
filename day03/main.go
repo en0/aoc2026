@@ -12,12 +12,12 @@ import (
 //go:embed puzzle.txt
 var input string
 
-func parseInput(in string) ds.Matrix[struct{}] {
+func parseInput(in string) ds.Grid[struct{}] {
 	dat, err := aoc.ParseStrings(in, aoc.SplitLines(), aoc.FilterSpace())
 	if err != nil {
 		panic(err)
 	}
-	grid := ds.Matrix[struct{}]{}
+	grid := ds.Grid[struct{}]{}
 	for y, l := range dat {
 		for x, c := range strings.Split(l, "") {
 			if c == "#" {
@@ -28,7 +28,7 @@ func parseInput(in string) ds.Matrix[struct{}] {
 	return grid
 }
 
-func countSquaresP1(anchorIndex int, vec []ds.Vec2, grid ds.Matrix[struct{}]) int {
+func countSquaresP1(anchorIndex int, vec []ds.Vec2, grid ds.Grid[struct{}]) int {
 	ret := 0
 	anchor := vec[anchorIndex]
 	for _, arm := range vec[anchorIndex+1:] {
@@ -54,7 +54,7 @@ func part1(in string) int {
 	return ret
 }
 
-func countSquaresP2(anchorIndex int, vec []ds.Vec2, grid ds.Matrix[struct{}]) int {
+func countSquaresP2(anchorIndex int, vec []ds.Vec2, grid ds.Grid[struct{}]) int {
 	ret := 0
 	anchor := vec[anchorIndex]
 	for _, arm := range vec[anchorIndex+1:] {

@@ -50,10 +50,10 @@ func parseInput(in string) map[int][]int {
 	return bulbs
 }
 
-func buildGrid(in string) ds.Matrix[int] {
+func buildGrid(in string) ds.Grid[int] {
 
 	graph := parseInput(in)
-	grid := ds.Matrix[int]{}
+	grid := ds.Grid[int]{}
 
 	// corner stores the id of a node that is one of the 4 corners in the graph
 	corner := seq.FirstOrDefault(maps.Keys(graph), -1, func(i int) bool {
@@ -111,7 +111,7 @@ func part1(in string) int {
 	return ans
 }
 
-func orientGrid(g ds.Matrix[int], alig map[ds.Vec2]int) ds.Matrix[int] {
+func orientGrid(g ds.Grid[int], alig map[ds.Vec2]int) ds.Grid[int] {
 	type action func() bool
 	var translate action
 	var rotate action

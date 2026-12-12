@@ -19,7 +19,7 @@ func TestDay(t *testing.T) {
 }
 
 func TestOrientGrid(t *testing.T) {
-	grid := ds.Matrix[int]{}
+	grid := ds.Grid[int]{}
 	grid.Set(ds.Vec2{X: 0, Y: 0}, 4)
 	grid.Set(ds.Vec2{X: 1, Y: 0}, 9)
 	grid.Set(ds.Vec2{X: 2, Y: 0}, 2)

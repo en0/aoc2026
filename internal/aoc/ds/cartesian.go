@@ -32,19 +32,19 @@ func (v Vec2) String() string {
 	return fmt.Sprintf("(%d,%d)", v.X, v.Y)
 }
 
-type MatrixBounds struct {
+type GridBounds struct {
 	XMin int
 	YMin int
 	XMax int
 	YMax int
 }
 
-type Matrix[T any] struct {
+type Grid[T any] struct {
 	dat map[Vec2]T
 	xMin, yMin, xMax, yMax int
 }
 
-func (m *Matrix[T]) FirstFunc(fn func(loc Vec2, val T) bool) (Vec2, bool) {
+func (m *Grid[T]) FirstFunc(fn func(loc Vec2, val T) bool) (Vec2, bool) {
 	for _, k := range m.Keys() {
 		v, _ := m.Get(k)
 		if fn(k, v) {
@@ -54,7 +54,7 @@ func (m *Matrix[T]) FirstFunc(fn func(loc Vec2, val T) bool) (Vec2, bool) {
 	return Vec2{}, false
 }
 
-func (m *Matrix[T]) Set(loc Vec2, val T) {
+func (m *Grid[T]) Set(loc Vec2, val T) {
 	if m.dat == nil {
 		m.dat = make(map[Vec2]T)
 		m.xMin, m.yMin = loc.X, loc.Y
@@ -67,7 +67,7 @@ func (m *Matrix[T]) Set(loc Vec2, val T) {
 	m.dat[loc] = val
 }
 
-func (m *Matrix[T]) Get(loc Vec2) (T, bool) {
+func (m *Grid[T]) Get(loc Vec2) (T, bool) {
 	var zero T
 	if m.dat == nil {
 		return zero, false
@@ -76,7 +76,7 @@ func (m *Matrix[T]) Get(loc Vec2) (T, bool) {
 	return v, b
 }
 
-func (m *Matrix[T]) UnSet(loc Vec2) {
+func (m *Grid[T]) UnSet(loc Vec2) {
 	delete(m.dat, loc)
 	first := true
 	for _, k := range m.Keys() {
@@ -93,12 +93,12 @@ func (m *Matrix[T]) UnSet(loc Vec2) {
 	}
 }
 
-func (m *Matrix[T]) HasKey(loc Vec2) bool {
+func (m *Grid[T]) HasKey(loc Vec2) bool {
 	_, found := m.Get(loc)
 	return found
 }
 
-func (m *Matrix[T]) Keys() []Vec2 {
+func (m *Grid[T]) Keys() []Vec2 {
 	return slices.SortedFunc(maps.Keys(m.dat), func(a, b Vec2) int {
 		if c := cmp.Compare(a.Y, b.Y); c != 0 {
 			return c
@@ -107,7 +107,7 @@ func (m *Matrix[T]) Keys() []Vec2 {
 	})
 }
 
-func (m *Matrix[T]) Values() []T {
+func (m *Grid[T]) Values() []T {
 	var ret []T
 	for _, k := range m.Keys() {
 		v, _ := m.Get(k)
@@ -116,19 +116,19 @@ func (m *Matrix[T]) Values() []T {
 	return ret
 }
 
-func (m *Matrix[T]) Clear() {
+func (m *Grid[T]) Clear() {
 	m.dat = nil
 }
 
-func (m *Matrix[T]) Bounds() MatrixBounds {
-	return MatrixBounds{
+func (m *Grid[T]) Bounds() GridBounds {
+	return GridBounds{
 		XMin: m.xMin, YMin: m.yMin,
 		XMax: m.xMax, YMax: m.yMax,
 	}
 }
 
-func (m Matrix[T]) Translate(offset Vec2) Matrix[T] {
-	var ret Matrix[T]
+func (m Grid[T]) Translate(offset Vec2) Grid[T] {
+	var ret Grid[T]
 	for _, k := range m.Keys() {
 		v, _ := m.Get(k)
 		ret.Set(k.Add(offset), v)
@@ -136,8 +136,8 @@ func (m Matrix[T]) Translate(offset Vec2) Matrix[T] {
 	return ret
 }
 
-func (m Matrix[T]) FlipX() Matrix[T] {
-	var ret Matrix[T]
+func (m Grid[T]) FlipX() Grid[T] {
+	var ret Grid[T]
 	for _, k := range m.Keys() {
 		v, _ := m.Get(k)
 		ret.Set(Vec2{X: -k.X, Y: k.Y}, v)
@@ -145,8 +145,8 @@ func (m Matrix[T]) FlipX() Matrix[T] {
 	return ret
 }
 
-func (m Matrix[T]) FlipY() Matrix[T] {
-	var ret Matrix[T]
+func (m Grid[T]) FlipY() Grid[T] {
+	var ret Grid[T]
 	for _, k := range m.Keys() {
 		v, _ := m.Get(k)
 		ret.Set(Vec2{X: k.X, Y: -k.Y}, v)
@@ -154,8 +154,8 @@ func (m Matrix[T]) FlipY() Matrix[T] {
 	return ret
 }
 
-func (m Matrix[T]) RotateCW() Matrix[T] {
-	var ret Matrix[T]
+func (m Grid[T]) RotateCW() Grid[T] {
+	var ret Grid[T]
 	for _, k := range m.Keys() {
 		v, _ := m.Get(k)
 		ret.Set(Vec2{X: k.Y, Y: -k.X}, v)
@@ -163,8 +163,8 @@ func (m Matrix[T]) RotateCW() Matrix[T] {
 	return ret
 }
 
-func (m Matrix[T]) RotateCC() Matrix[T] {
-	var ret Matrix[T]
+func (m Grid[T]) RotateCC() Grid[T] {
+	var ret Grid[T]
 	for _, k := range m.Keys() {
 		v, _ := m.Get(k)
 		ret.Set(Vec2{X: -k.Y, Y: k.X}, v)
